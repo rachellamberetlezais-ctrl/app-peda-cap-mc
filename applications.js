@@ -93,5 +93,23 @@ window.APPLICATIONS = [
   "titre": "Tension, intensité & plaques signalétiques",
   "description": "Lire une plaque signalétique, distinguer tension et intensité et étudier la charge électrique des appareils du salon.",
   "lien": "./applications/A1S7P1/index.html"
+},
+{
+  "code": "A1S6M1",
+  "discipline": "Mathématiques",
+  "seance": "ANNÉE 1 • S6 M1",
+  "titre": "Aires et devis de carrelage",
+  "description": "Calculer des aires et préparer un devis de carrelage.",
+  "lien": "./applications/A1S6M1/index.html",
+  "publication": "2026-12-04T07:45:00+04:00"
+},
+{
+  "code": "A1S6M2",
+  "discipline": "Mathématiques",
+  "seance": "ANNÉE 1 • S6 M2",
+  "titre": "Volumes et capacité de stockage",
+  "description": "Calculer des volumes et comparer des capacités de stockage.",
+  "lien": "./applications/A1S6M2/index.html",
+  "publication": "2026-12-04T14:00:00+04:00"
 }
 ];
