@@ -77,4 +77,6 @@
  progress();
 
  window.EcpLesson={number,correct,fields,exercises,opened,progress};
+
+window.CmaMemory?.register('lesson',{get:()=>({level,opened:[...opened],exercises:exercises.map(e=>Boolean(e.opened)),fields:fields.map(f=>({id:f.input.id,mastered:f.mastered,valid:f.valid,review:f.review?.checked||false}))}),set(s){if(!Array.isArray(s.fields))return;level=Math.max(0,Math.min(2,Number(s.level)||0));if(Array.isArray(s.opened))opened.splice(0,opened.length,...s.opened.map(Boolean));exercises.forEach((e,i)=>{e.opened=Boolean(s.exercises?.[i]);});const saved=new Map(s.fields.map(f=>[f.id,f]));for(const f of fields){const x=saved.get(f.input.id);if(!x)continue;f.mastered=Boolean(x.mastered);f.valid=Boolean(x.valid);if(f.review)f.review.checked=Boolean(x.review);}progress();}});
 })();

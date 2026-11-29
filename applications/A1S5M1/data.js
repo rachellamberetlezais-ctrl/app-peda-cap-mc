@@ -531,6 +531,6 @@ window.LESSON = {
   "notes": [
     "Tous les exercices des deux dossiers sont repris dans leur séance respective. Les réponses ouvertes restent à apprécier par le formateur ; le moteur ne prétend pas corriger automatiquement une rédaction.",
     "La situation découverte compte le forfait de 14 € une seule fois dans la recette. Les formules de rémunération du niveau 3 sont des modèles fictifs.",
-    "L’algorithme et le simulateur contrôlent a ≠ 0. Aucun nom ni réponse individuelle n’est envoyé ou stocké durablement."
+    "L’algorithme et le simulateur contrôlent a ≠ 0. Les saisies et la progression sont conservées uniquement dans ce navigateur, sans envoi de résultats à un serveur."
   ]
 };

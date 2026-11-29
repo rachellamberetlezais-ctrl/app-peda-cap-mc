@@ -103,4 +103,7 @@
  document.querySelectorAll('[data-sim-stage]').forEach(b=>b.addEventListener('click',()=>chooseStage(Number(b.dataset.simStage))));
  $('trace-next').addEventListener('click',()=>{const seg=S.plan?.segments.find(s=>!S.visited.has(s.id));if(seg)toggle(seg.id);});$('trace-reset').addEventListener('click',()=>{S.stage=2;resetWalk();});$('reveal-result').addEventListener('click',reveal);$('stock-length').addEventListener('input',purchase);dimensions();draw();
  window.S5M2={number,correct,fields,exercises,opened,progress,sim:S,toggle,chooseStage};
+
+window.CmaMemory?.register('lesson',{get:()=>({level,opened:[...opened],exercises:exercises.map(e=>Boolean(e.opened)),fields:fields.map(f=>({id:f.input.id,mastered:f.mastered,valid:f.valid,review:f.review?.checked||false}))}),set(s){if(!Array.isArray(s.fields))return;level=Math.max(0,Math.min(2,Number(s.level)||0));if(Array.isArray(s.opened))opened.splice(0,opened.length,...s.opened.map(Boolean));exercises.forEach((e,i)=>{e.opened=Boolean(s.exercises?.[i]);});const saved=new Map(s.fields.map(f=>[f.id,f]));for(const f of fields){const x=saved.get(f.input.id);if(!x)continue;f.mastered=Boolean(x.mastered);f.valid=Boolean(x.valid);if(f.review)f.review.checked=Boolean(x.review);}progress();}});
+window.CmaMemory?.register('mirror',{get:()=>S,set(x){window.CmaMemory.merge(S,x);dimensions();draw();}});
 })();
