@@ -30,8 +30,9 @@
   ex.questions.forEach((q,j)=>{
    const key=id+'-q'+j,wrap=document.createElement('div');wrap.className='q-item';wrap.id=key+'-wrap';
    const title=document.createElement('div');title.className='q-title';const label=document.createElement('label');label.htmlFor=key;label.textContent=q.label+(evaluation&&q.points>0?' ('+fmt(q.points)+' pt)':'');title.append(label);wrap.append(title);
+   if(q.instruction){const instruction=document.createElement('p');instruction.className='question-instruction';instruction.id=key+'-instruction';instruction.textContent=q.instruction;wrap.append(instruction);}
    let input;if(q.type==='choice'){input=document.createElement('select');input.innerHTML='<option value="">Choisir une réponse</option>';q.options.forEach((s,k)=>{const o=document.createElement('option');o.value=String(k);o.textContent=s;input.append(o);});}else if(q.type==='manual'){input=document.createElement('textarea');input.rows=3;input.placeholder='Ta méthode ou ta conclusion';}else{input=document.createElement('input');input.type='text';input.inputMode='decimal';input.autocomplete='off';input.placeholder='Ton résultat';}
-   input.id=key;input.className='cma-input';input.setAttribute('aria-describedby',key+'-feedback');
+   input.id=key;input.className='cma-input';input.setAttribute('aria-describedby',(q.instruction?key+'-instruction ':'')+key+'-feedback');
    const row=document.createElement('div');row.className='input-row';row.append(input);if(q.unit){const unit=document.createElement('span');unit.className='input-unit';unit.textContent=q.unit;row.append(unit);}
    const button=document.createElement('button');button.type='button';button.className='btn btn-primary btn-sm';button.textContent=q.type==='manual'?'Relire ma rédaction':'Valider';row.append(button);wrap.append(row);
    const feedback=document.createElement('div');feedback.className='feedback-box';feedback.id=key+'-feedback';feedback.setAttribute('role','status');wrap.append(feedback);
