@@ -1,5 +1,21 @@
 (() => {
   'use strict';
+  // Publications récentes en tête ; à venir ensuite, dans l’ordre d’ouverture.
+  function orderActivities(apps, now) {
+    const date = app => {
+      const value = Date.parse(app.publication);
+      return Number.isFinite(value) ? value : -Infinity;
+    };
+    const group = app => app.formateurSeulement === true ? 2 : date(app) > now ? 1 : 0;
+    return apps.slice().sort((a, b) => {
+      const difference = group(a) - group(b);
+      if (difference) return difference;
+      const first = date(a), second = date(b);
+      if (first === second) return 0;
+      return group(a) === 0 ? (first > second ? -1 : 1) : (first < second ? -1 : 1);
+    });
+  }
+
 
   // Verrou pédagogique uniquement : les fichiers GitHub Pages restent publics.
   let accessRole = 'apprenant';
@@ -50,7 +66,7 @@
     const now = Date.now();
     const fragment = document.createDocumentFragment();
     const disciplines = new Map();
-    for (const app of window.APPLICATIONS) {
+    for (const app of orderActivities(window.APPLICATIONS, now)) {
       if (app.discipline !== desired) continue;
       if (accessRole !== 'formateur' && !isPublished(app, now)) continue;
       if (!disciplines.has(app.discipline)) {
