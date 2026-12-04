@@ -51,14 +51,22 @@ window.LESSON = {
           "type": "number",
           "answer": 16.53,
           "unit": "m²",
-          "round": 2
+          "round": 2,
+          "alternatives": [
+            16.52
+          ],
+          "trainerExplanation": "Sans arrondis intermédiaires : (4,20 × 2,50 + 3,1416 × 1,20²) × 1,10 = 16,5262944 m², soit 16,53 m². En reprenant l’aire nette affichée : 15,02 × 1,10 = 16,522 m², soit 16,52 m². Les deux démarches cohérentes sont acceptées."
         },
         {
           "label": "6a · Quotient de cartons, au centième",
           "type": "number",
           "answer": 11.48,
           "unit": "cartons",
-          "round": 2
+          "round": 2,
+          "alternatives": [
+            11.47
+          ],
+          "trainerExplanation": "Quotient au centième : 11,48 avec la précision complète (ou avec 16,53 m²) ; 11,47 avec 16,52 m². Il faut 12 cartons dans les deux cas."
         },
         {
           "label": "6b · Nombre minimal de cartons entiers",
@@ -86,7 +94,7 @@ window.LESSON = {
         },
         {
           "title": "Majoration et commande",
-          "text": "Garder les valeurs non arrondies pour les calculs suivants. Afficher les aires au centième. Seul le nombre de cartons s’arrondit à l’entier supérieur.",
+          "text": "Deux démarches sont acceptées : conserver les valeurs non arrondies pour la suite, ou reprendre l’aire nette arrondie à la question précédente. Garde une méthode cohérente. Seul le nombre de cartons s’arrondit à l’entier supérieur.",
           "formula": "A nette = A rectangle + A disque\nA commande = A nette × 1,10\nN théorique = A commande / 1,44\nCoût = N entier × 32,50 €"
         }
       ]
